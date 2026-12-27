@@ -67,6 +67,14 @@ figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
 .vid{display:flex;justify-content:space-between;align-items:end;margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}.vid h3{font-size:25.6px}
 .film{display:grid;grid-template-columns:712px 1fr;gap:32px;align-items:center;margin-top:24px}.film video{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
 .film h4{font-size:19px}.film p{color:var(--soft);font-size:15px;margin-top:10px}
+.reel,.say-film{display:grid}.reel>*,.say-film>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s}.reel>.on,.say-film>.on{opacity:1;visibility:visible;transition:opacity .7s}
+.reel{aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.film .reel video{height:100%;border:0;border-radius:0;object-fit:contain}
+.say-film{align-items:center}.say-film .links{margin-top:12px}.say-film .links a{color:var(--ink)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr) 44px;gap:20px;align-items:center;grid-column:1/-1;margin-top:-12px}
+.pick button{padding:0;border:0;background:none;text-align:left}.pick [data-film]{display:grid;grid-template-columns:1fr auto;gap:0 12px;min-height:48px;align-content:center;color:var(--soft)}.pick [data-film]:hover,.pick [aria-pressed=true]{color:var(--ink)}
+.pick b{font-size:15px;font-weight:500;line-height:1.35}.pick span{font:13px/20px "Geist Mono",monospace;color:var(--soft)}
+.pick i{grid-column:1/-1;height:3px;margin-bottom:10px;border-radius:3px;background:#ffffff2e;overflow:hidden}.pick i::after{content:"";display:block;height:100%;border-radius:3px;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:left}
+#stop{display:grid;place-items:center;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card)}#stop svg{width:20px;height:20px;fill:currentColor}#stop .pl,#stop.off .pa{display:none}#stop.off .pl{display:block}
 
 .jobs{margin-top:48px}
 .jobs>li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
@@ -157,7 +165,7 @@ summary{list-style:none;cursor:default}summary::-webkit-details-marker{display:n
   .ruled>div,.ruled>div:nth-child(even){padding:26px 0;border-left:0}
   .belt img{height:170px}
   .arts{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 8px;scroll-padding:20px;scrollbar-width:none}.arts li{flex:0 0 82%;scroll-snap-align:start}
-  form{padding:22px 18px}.skills{gap:14px;margin-top:36px}.vid{margin-top:48px}.film{gap:18px}
+  form{padding:22px 18px}.skills{gap:14px;margin-top:36px}.vid{margin-top:48px}.film{gap:18px}.say-film{align-items:start}.pick{order:1;grid-template-columns:repeat(3,1fr) 40px;gap:12px;align-items:start;margin:0}.say-film{order:2}.pick [data-film]{grid-template-columns:1fr;align-content:start}.pick b{font-size:13px;line-height:1.3}
   .jobs>li{grid-template-columns:minmax(0,1fr);gap:8px}
   .about,.talk{gap:40px}aside{position:relative;top:0}
 }
@@ -174,5 +182,5 @@ summary{list-style:none;cursor:default}summary::-webkit-details-marker{display:n
   #hero:not(.held) .ctl [aria-pressed=true] i::after{animation:fill 7.500s linear both}#hero.wait .ctl i::after{animation-play-state:paused!important}@keyframes fill{from{transform:scaleX(0)}}
   .belt>div{animation:slide 110s linear infinite}.belt.back>div{animation-direction:reverse}.belt:hover>div,.belt:focus-within>div{animation-play-state:paused}@keyframes slide{to{transform:translateX(-50%)}}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.belt{overflow-x:auto}#hold{display:none!important}}
+@media(prefers-reduced-motion:reduce){.reel>*,.say-film>*,.reel>.on,.say-film>.on{transition:none}html{scroll-behavior:auto}.belt{overflow-x:auto}#hold{display:none!important}}
 [hidden]{display:none!important}

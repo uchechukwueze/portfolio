@@ -26,10 +26,69 @@ box.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') show(at + 1);
 });
 
-// The film plays when it comes into view
-const film = $('film');
-if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) film.play().catch(() => {}); else film.pause(); }, { threshold: .5 }).observe(film);
+// Three films in turn. They play while on screen, and each one loads only when it is needed
+{
+  const reel = $('films'), films = [...reel.querySelectorAll('video')], texts = [...reel.querySelector('.say-film').children];
+  const tabs = [...document.querySelectorAll('[data-film]')], stop = $('stop');
+  let now = 0, wanted = !matchMedia('(prefers-reduced-motion:reduce)').matches, seen = false, turn = 0;
+  const load = v => {
+    if (!v.dataset.src) return;
+    v.poster = v.dataset.poster;
+    v.src = v.dataset.src;
+    v.preload = 'auto';
+    delete v.dataset.src;
+  };
+  const label = () => {
+    stop.classList.toggle('off', !wanted);
+    stop.setAttribute('aria-label', wanted ? 'Pause the videos' : 'Play the videos');
+  };
+  const run = () => {
+    const v = films[now];
+    if (wanted && seen) v.play().catch(e => { if (e.name === 'NotAllowedError') { wanted = false; label(); } });
+    else hush(v);
+  };
+  // Marks a pause as ours, so it isn't taken for the visitor's
+  const hush = v => { if (!v.paused) { v.ours = true; v.pause(); } };
+  const ready = v => v.readyState > 1 ? Promise.resolve() : new Promise(done => {
+    v.addEventListener('loadeddata', done, { once: true });
+    setTimeout(done, 2500);
+  });
+  const go = async i => {
+    const mine = ++turn, v = films[i], last = films[now];
+    tabs.forEach((t, n) => { t.setAttribute('aria-pressed', n === i); t.style.setProperty('--p', 0); });
+    if (v !== last) hush(last);
+    load(v);
+    await ready(v);
+    if (mine !== turn) return;
+    if (v.currentTime) v.currentTime = 0;
+    now = i;
+    films.forEach((f, n) => f.classList.toggle('on', n === i));
+    texts.forEach((t, n) => t.classList.toggle('on', n === i));
+    run();
+  };
+  films.forEach((v, i) => {
+    v.addEventListener('timeupdate', () => {
+      if (i !== now || !v.duration || tabs[i].getAttribute('aria-pressed') !== 'true') return;
+      tabs[i].style.setProperty('--p', v.currentTime / v.duration);
+      if (v.duration - v.currentTime < 6) load(films[(i + 1) % films.length]);
+    });
+    v.addEventListener('play', () => { if (i === now && !wanted) { wanted = true; label(); } });
+    v.addEventListener('pause', () => {
+      if (v.ours) { v.ours = false; return; }
+      if (i === now && !v.ended) { wanted = false; label(); }
+    });
+    v.addEventListener('ended', () => {
+      const mine = turn;
+      // Hold the last frame for a moment, then move on, unless the film fills the screen
+      setTimeout(() => {
+        if (mine === turn && i === now && v.ended && !document.fullscreenElement && !v.webkitDisplayingFullscreen) go((i + 1) % films.length);
+      }, 1800);
+    });
+  });
+  tabs.forEach((t, i) => t.addEventListener('click', () => { wanted = true; label(); go(i); }));
+  stop.addEventListener('click', () => { wanted = !wanted; label(); run(); });
+  label();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: .5 }).observe(reel.querySelector('.reel'));
 }
 
 const address = 'uchechukwu.nca@gmail.com';
