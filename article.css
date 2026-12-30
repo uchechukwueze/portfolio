@@ -87,7 +87,6 @@ h1{margin:12px 0 0;font:600 clamp(34px,3.300vw,46px)/1.12 var(--serif);letter-sp
 .film video{display:block;width:100%;height:auto;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
 @media(min-width:1201px){.film{width:min(860px,640px + (100vw - 640px)/2 - 30px)}}
 @media(min-width:921px) and (max-width:1200px){.film{width:860px;margin-left:-110px!important}}
-/* Bars with the value beside each bar, and numbered notes */
+/* Bars with the value beside each bar */
 .beside{gap:12px}.beside li{grid-template-columns:var(--w) 1fr;line-height:1.3}.beside li>span:first-child{text-align:right}.beside .r{grid-area:1/2;display:flex;align-items:center;gap:8px;border-left:1.5px solid #9aa49e;padding-right:74px}.beside b{grid-area:1/2;pointer-events:none;margin-left:calc((100% - 74px)*var(--p) + 9px);white-space:nowrap}
-.sources ol{list-style:decimal;padding-left:28px}.sources ul{list-style:disc;padding-left:28px}.sources li+li{margin-top:.6em}.sources h3+*{margin-top:.6em}
 @media(max-width:600px){.beside li{grid-template-columns:1fr!important;gap:5px}.beside li>span:first-child{text-align:left}.beside .r,.beside b{grid-area:2/1}}
